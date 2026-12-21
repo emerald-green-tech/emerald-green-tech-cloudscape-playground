@@ -78,10 +78,12 @@ web_modules/
 .next
 out
 
-# Nuxt.js build / generate output
+# Build / generated output
 .nuxt
 dist
 .output
+dist-ssr
+*.local
 
 # NitroJS
 .nitro/
@@ -130,6 +132,7 @@ dist
 
 # pnpm
 .pnpm-store
+pnpm-debug.log*
 
 # yarn v3
 .pnp.*
@@ -155,3 +158,14 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
