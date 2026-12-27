@@ -1,21 +1,34 @@
 // 3P
 import { createRoot } from 'react-dom/client'
 import "@cloudscape-design/global-styles/index.css"
+import './global.css'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-// 1P
-import Home from './pages/home/home'
-import { AppLayoutToolbarWithLeftDrawerAndNoToolbar } from                './pages/app-layout-toolbar-with-left-drawer-and-no-toolbar'
-import { AppLayoutToolbarWithLeftDrawerSideNavigationAndNoToolbar } from  "./pages/app-layout-toolbar-with-left-drawer-side-navigation-and-no-toolbar"
-import { AppLayoutWithLeftDrawerAndNoToolbar } from './pages/app-layout-with-left-drawer-and-no-toolbar'
-import { AppLayoutWithLeftDrawerSideNavigationAndNoToolbar } from './pages/app-layout-with-left-drawer-side-navigation-and-no-toolbar'
+import type { ComponentType } from 'react'
 
-const router = createBrowserRouter([
-  { path: "/", element: <Home /> },
-  { path: "app-layout-toolbar-with-left-drawer-and-no-toolbar", element: <AppLayoutToolbarWithLeftDrawerAndNoToolbar /> },
-  { path: "app-layout-toolbar-with-left-drawer-side-navigation-and-no-toolbar", element: <AppLayoutToolbarWithLeftDrawerSideNavigationAndNoToolbar /> },
-  { path: "app-layout-with-left-drawer-and-no-toolbar", element: <AppLayoutWithLeftDrawerAndNoToolbar /> },
-  { path: "app-layout-with-left-drawer-side-navigation-and-no-toolbar", element: <AppLayoutWithLeftDrawerSideNavigationAndNoToolbar /> },
-])
+// We're lazy-loading every route here, which keeps global actions like drawer registration and styling limited to the
+// pages that use those actions. This comes with a performance penalty and probably wouldn't be used in a production
+// application, but it is a reasonable approach for a demo website.
+const pageModules = import.meta.glob<{ Page: ComponentType }>('./pages/*.tsx')
+
+const router = createBrowserRouter(
+  Object.entries(pageModules).map(([modulePath, loadPage]) => {
+    const pagePath = modulePath
+      .replace('./pages/', '')
+      .replace(/\.tsx$/, '')
+    const routePath =
+      pagePath === 'home' ? '/' :
+      pagePath === '404' ? '*' :
+      pagePath
+
+    return {
+      path: routePath,
+      lazy: async () => {
+        const { Page } = await loadPage()
+        return { Component: Page }
+      },
+    }
+  }),
+)
 
 createRoot(document.getElementById('root')!).render(
   <RouterProvider router={router} />

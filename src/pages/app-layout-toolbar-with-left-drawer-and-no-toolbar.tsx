@@ -67,7 +67,7 @@ registerLeftDrawer({
   },
 });
 
-export function AppLayoutToolbarWithLeftDrawerAndNoToolbar() {
+export function Page() {
   const [visualMode, setVisualMode] = useState<Mode>(localStorage.getItem("visualMode") == "light" ? Mode.Light : Mode.Dark)
 
   useEffect(() => {

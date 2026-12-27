@@ -13,7 +13,7 @@ import {
   applyMode,
 } from "@cloudscape-design/global-styles"
 
-export default function Home() {
+export function Page() {
   const [activeHref, setActiveHref] = useState(
     "#/page1"
   );
